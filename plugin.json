@@ -1,0 +1,40 @@
+{
+    "name": "Usertick",
+    "version": "1.0.0",
+    "description": "Show your Usertick website surveys on your site with a Matomo Tag Manager tag: paste the site ID, fire it on page views and publish.",
+    "keywords": [
+        "usertick",
+        "survey",
+        "surveys",
+        "feedback",
+        "nps",
+        "tagmanager",
+        "tag"
+    ],
+    "license": "GPL-3.0+",
+    "homepage": "https://usertick.com",
+    "category": "integration",
+    "authors": [
+        {
+            "name": "Usertick Ltd",
+            "email": "support@usertick.com",
+            "homepage": "https://usertick.com"
+        }
+    ],
+    "support": {
+        "email": "support@usertick.com",
+        "docs": "https://docs.usertick.com/installation?platform=matomo",
+        "issues": "https://github.com/Usertick/matomo-plugin/issues",
+        "source": "https://github.com/Usertick/matomo-plugin"
+    },
+    "require": {
+        "matomo": ">=5.0.0,<7.0.0-b1",
+        "php": ">=7.2.5"
+    },
+    "archive": {
+        "exclude": [
+            "/tests"
+        ]
+    },
+    "onpremise-compatible": true
+}

@@ -1,0 +1,11 @@
+{
+    "Usertick": {
+        "PluginDescription": "Usertick's tag for Matomo Tag Manager, which shows your Usertick website surveys on your site.",
+        "TagName": "Usertick",
+        "TagDescription": "Website surveys and feedback.",
+        "TagHelp": "Shows your Usertick website surveys on the pages the tag fires on. Fire it on every page view. Usertick decides which survey shows on which page, and when, from each survey's settings.",
+        "SiteIdTitle": "Usertick site ID",
+        "SiteIdDescription": "In Usertick, go to Settings, then Sites, and open Install code. Paste the site ID or the whole install code, and the tag keeps the site ID.",
+        "SiteIdInvalid": "The site ID wasn't recognized. Paste the site ID or the whole install code from Usertick (Settings, Sites, Install code)."
+    }
+}

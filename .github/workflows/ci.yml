@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ["7.2", "8.1", "8.4"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tag script tests
+        run: node --test tests/tag.test.mjs
+      - name: PHP syntax and site ID tests
+        run: |
+          docker run --rm -v "$PWD:/app" -w /app php:${{ matrix.php }}-cli sh -c \
+            'for f in $(find . -name "*.php" -not -path "./.git/*"); do php -l "$f" || exit 1; done; php tests/SiteIdTest.php'
+      - name: plugin.json and lang files are valid JSON
+        run: node -e 'for (const f of ["plugin.json", "lang/en.json"]) JSON.parse(require("fs").readFileSync(f, "utf8"))'
